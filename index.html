@@ -5,33 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>DBK LOGISTICS</title>
   <style>
-    body, html {
-      margin: 0;
-      padding: 0;
-      height: 100%;
-      overflow: hidden; /* ป้องกันการสกอลล์ซ้ำซ้อนภายนอก */
-    }
-    .container {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-    }
-    iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-    }
+    body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; }
+    .container { position: absolute; top: 0; left: 0; right: 0; bottom: 0; }
+    iframe { width: 100%; height: 100%; border: none; }
   </style>
 </head>
 <body>
   <div class="container">
-    <iframe 
-      src="https://script.google.com/macros/s/AKfycbzlhw_H03iXPdUich_U2x-lJYdx41ZmOKcqSHgw_ANaOJ2fe2PbKiYE4GBJTzPgKss7Fw/exec" 
-      allow="geolocation; microphone; camera" 
-      sandbox="allow-scripts allow-same-origin allow-forms">
+    <iframe id="app"
+      allow="geolocation; microphone; camera"
+      sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-popups allow-downloads">
     </iframe>
   </div>
+
+  <script>
+    // ส่งต่อ empId จาก URL ของหน้านี้ ไปยังเว็บ Apps Script
+    var GAS_URL = 'https://script.google.com/macros/s/AKfycbz7KF7Y266z1XWKQSgUKp_G2UsUiWMvA1YVkzqn75tMdqMHdeFUPgwoRNBRUPbcYu6k/exec';
+    var empId = new URLSearchParams(location.search).get('empId') || '';
+    document.getElementById('app').src =
+      GAS_URL + (empId ? '?empId=' + encodeURIComponent(empId) : '');
+  </script>
 </body>
 </html>
