@@ -20,7 +20,7 @@
 
   <script>
     // ส่งต่อ empId จาก URL ของหน้านี้ ไปยังเว็บ Apps Script
-    var GAS_URL = 'https://script.google.com/macros/s/AKfycbz7KF7Y266z1XWKQSgUKp_G2UsUiWMvA1YVkzqn75tMdqMHdeFUPgwoRNBRUPbcYu6k/exec';
+    var GAS_URL = 'https://script.google.com/macros/s/AKfycbwKGtiz-CizeAn9kSPkHAcmw9BlLQvWDTTEoaInqSy1jjcPLOhR-pQTGCnDOp6syIPXJw/exec';
     var empId = new URLSearchParams(location.search).get('empId') || '';
     document.getElementById('app').src =
       GAS_URL + (empId ? '?empId=' + encodeURIComponent(empId) : '');
